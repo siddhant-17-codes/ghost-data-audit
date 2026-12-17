@@ -1,5 +1,9 @@
 # Ghost Data Audit
 
+![Illustration: a deletion request leads to a checked primary database, but data fragments remain in connected systems and backups; a magnifying glass traces the evidence to an audit checklist.](docs/assets/ghost-data-audit.png)
+
+[How it works](#how-it-works) ? [Try the demo](#try-the-planner-demo) ? [Evaluation](#evaluation-and-limits) ? [Run the full pipeline](#running-and-reproduction) ? [Walkthrough](docs/WALKTHROUGH.md) ? [Interview guide](docs/INTERVIEW_GUIDE.md)
+
 **A deletion-audit pipeline that traces customer data across systems and proposes evidence-backed remediation.** Built for HackerRank Orchestrate, October 2026, by Siddhant Thakur with Claude Code.
 
 A deleted account can leave copies in databases, exports, logs or backups. A synchronization job or restore can bring data back. This challenge asked participants to audit fictional deletion requests against evidence from multiple systems and determine what still needs attention.
@@ -16,18 +20,30 @@ The pipeline generates findings, ordered remediation actions and verification ch
 ## How it works
 
 ```mermaid
-flowchart LR
-    A["Requests and evidence"] --> B["Parse and index evidence"]
-    A --> C["LLM: request intent and visual transcription"]
-    C --> B
-    B --> D["Resolve identities and link resources"]
-    D --> E["Reconstruct state at audit time"]
-    E --> F["Apply deletion and retention policies"]
-    F --> G["Findings → remediation → verification"]
-    G --> H["CSV output"]
+flowchart TD
+    R["Deletion request"] --> I{"Intent: deletion?"}
+    I -->|"No"| N["NOT_APPLICABLE"]
+    I -->|"Yes or fallback"| ID["Resolve current and historical identifiers"]
+    E["SQL ? JSON ? logs ? text"] --> P["Parse and index observations"]
+    V["Images ? PDFs"] --> M["LLM transcription"] --> P
+    P --> L["Link records and data flows"]
+    ID --> L
+    L --> S["Reconstruct state at audit time"]
+    S --> T["Apply deletion and retention policies"]
+    T --> O["Findings ? remediation ? verification"]
 ```
 
-For example, a profile may be absent from the primary database but present in a replica, or an active restore may recreate it. The pipeline checks the evidence available at the audit cutoff, identifies the relevant records and flows, applies the supplied policy, and proposes steps in the required order. Findings refer to source evidence; proposed actions describe future work.
+The LLM handles request intent and visual transcription; code resolves identity, interprets the observations, applies policy and assembles the final steps. A disabled-by-default investigator is described in the [walkthrough](docs/WALKTHROUGH.md#where-the-model-ends-and-code-begins).
+
+## Try the planner demo
+
+Imagine a user?s account is already absent, but their search entry remains, an active data flow can recreate it, and a security audit record must be retained. The planner returns **INCOMPLETE**: report the search record and flow, disable the flow, delete the search entry, and verify all required states?including that the audit record remains.
+
+```bash
+python examples/planner_demo.py
+```
+
+The example uses fictional resource states and calls the real policy and planner code. It needs neither a model key nor the challenge dataset, but it demonstrates the **planning stage only**; it does not run identity resolution or evidence extraction. See the [worked example](docs/WALKTHROUGH.md#worked-example-a-plan-you-can-run) for the inputs and expected steps.
 
 ## Engineering decisions
 
@@ -74,6 +90,16 @@ python -m pytest code/tests -q
 
 The standalone tests run without the dataset; dataset-dependent tests are skipped when it is absent. With the dataset installed, `python code/main.py --no-llm` runs the rules-only configuration and writes `output.csv`. This mode treats every request as a deletion and skips visual extraction; it does **not** reproduce the reported score. The full model-assisted pipeline needs `ANTHROPIC_API_KEY` in the environment. The original full run wrote 518 rows but exited with a validation error for the two cases described above.
 
+## Learn and explain the project
+
+- **[Walkthrough](docs/WALKTHROUGH.md):** a step-by-step explanation of the problem, architecture, worked example, code paths and evaluation.
+- **[Interview guide](docs/INTERVIEW_GUIDE.md):** a concise pitch, common questions, trade-offs and limitations to practice in your own words.
+- **[Recorded evaluation](code/evaluation/evaluation_report.md):** experiments, metrics and failure analysis from the original project.
+
 ## Project status
 
 This is a competition prototype built with Claude Code. The challenge dataset and problem were supplied by HackerRank; the dataset is available from its [starter repository](https://github.com/interviewstreet/hackerrank-orchestrate-october26). Model caches, generated outputs and session logs are excluded. Evaluation reports describe the original submission and can reference artifacts not included here.
+
+## License and attribution
+
+Original project contributions are offered under the [MIT License](LICENSE). HackerRank supplied the challenge, dataset, and starter materials; this license does not grant rights to third-party materials. The dataset is not distributed here. Some tests include short challenge-derived examples; see the [official starter repository](https://github.com/interviewstreet/hackerrank-orchestrate-october26) for source context.
