@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dataset/
+code/cache/
+code/evaluation/runs/
+code/evaluation/usage.jsonl
+output.csv
+log.txt
