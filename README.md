@@ -1,8 +1,8 @@
 # Ghost Data Audit
 
-![Illustration: a deletion request leads to a checked primary database, but data fragments remain in connected systems and backups; a magnifying glass traces the evidence to an audit checklist.](docs/assets/ghost-data-audit.png)
+![Fictional audit: a deletion is reported complete, but a search record remains and a data flow is active. The audit produces an incomplete status and an ordered plan while retaining a security audit log.](docs/assets/audit-case.svg)
 
-[How it works](#how-it-works) ? [Try the demo](#try-the-planner-demo) ? [Evaluation](#evaluation-and-limits) ? [Run the full pipeline](#running-and-reproduction) ? [Walkthrough](docs/WALKTHROUGH.md) ? [Interview guide](docs/INTERVIEW_GUIDE.md)
+[How it works](#how-it-works) | [Try the demo](#try-the-planner-demo) | [Evaluation](#evaluation-and-limits) | [Run the full pipeline](#running-and-reproduction) | [Walkthrough](docs/WALKTHROUGH.md) | [Interview guide](docs/INTERVIEW_GUIDE.md)
 
 **A deletion-audit pipeline that traces customer data across systems and proposes evidence-backed remediation.** Built for HackerRank Orchestrate, October 2026, by Siddhant Thakur with Claude Code.
 
@@ -15,7 +15,7 @@ The pipeline generates findings, ordered remediation actions and verification ch
 - Reconstructs current and historical identifiers and links evidence across SQL snapshots, JSON, logs, text, images and PDFs.
 - Uses an LLM for request intent and visual transcription; deterministic Python code applies evidence, timing and policy rules and assembles the result.
 - Produced an output row for each of 518 challenge requests. A local validator found two cases that did not meet the output contract.
-- On 32 public samples, the project evaluator reported **95.7% step F1**, **100% status accuracy**, and **56.3% exact-sequence accuracy**. These samples informed development and tuning, so these are not independent test results.
+- On 32 public samples, the project evaluator reported **95.7% step F1**, **100% status accuracy**, and **56.3% exact-sequence accuracy**. These samples informed development and tuning, so these are not independent test results. Rechecked locally against the original dataset and reviewed caches on 2026-12-17.
 
 ## How it works
 
@@ -24,20 +24,20 @@ flowchart TD
     R["Deletion request"] --> I{"Intent: deletion?"}
     I -->|"No"| N["NOT_APPLICABLE"]
     I -->|"Yes or fallback"| ID["Resolve current and historical identifiers"]
-    E["SQL ? JSON ? logs ? text"] --> P["Parse and index observations"]
-    V["Images ? PDFs"] --> M["LLM transcription"] --> P
+    E["SQL, JSON, logs, text"] --> P["Parse and index observations"]
+    V["Images and PDFs"] --> M["LLM transcription"] --> P
     P --> L["Link records and data flows"]
     ID --> L
     L --> S["Reconstruct state at audit time"]
     S --> T["Apply deletion and retention policies"]
-    T --> O["Findings ? remediation ? verification"]
+    T --> O["Findings, remediation, verification"]
 ```
 
 The LLM handles request intent and visual transcription; code resolves identity, interprets the observations, applies policy and assembles the final steps. A disabled-by-default investigator is described in the [walkthrough](docs/WALKTHROUGH.md#where-the-model-ends-and-code-begins).
 
 ## Try the planner demo
 
-Imagine a user?s account is already absent, but their search entry remains, an active data flow can recreate it, and a security audit record must be retained. The planner returns **INCOMPLETE**: report the search record and flow, disable the flow, delete the search entry, and verify all required states?including that the audit record remains.
+Imagine a user's account is already absent, but their search entry remains, an active data flow can recreate it, and a security audit record must be retained. The planner returns **INCOMPLETE**: report the search record and flow, disable the flow, delete the search entry, and verify all required states, including that the audit record remains.
 
 ```bash
 python examples/planner_demo.py

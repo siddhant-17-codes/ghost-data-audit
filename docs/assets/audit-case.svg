@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Ghost Data Audit: from deletion request to evidence-backed plan</title>
+<desc id="desc">A fictional walkthrough: a deletion is requested, but the search record is still present and a sync is active. The system plans to disable the sync, delete the search record, and verify the results while retaining a required audit log.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#091626"/><stop offset="1" stop-color="#142c41"/></linearGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#55c9c6"/></marker>
+  <style>
+  .title{font:700 45px 'Segoe UI',Arial,sans-serif;fill:#f1f7fc}.sub{font:24px 'Segoe UI',Arial,sans-serif;fill:#aabfd0}.label{font:700 17px 'Segoe UI',Arial,sans-serif;letter-spacing:2px;fill:#62d6ce}.head{font:700 27px 'Segoe UI',Arial,sans-serif;fill:#f1f7fc}.body{font:21px 'Segoe UI',Arial,sans-serif;fill:#ccdae5}.small{font:18px 'Segoe UI',Arial,sans-serif;fill:#aabfd0}.warn{font:700 17px 'Segoe UI',Arial,sans-serif;fill:#ffca80}.good{font:700 17px 'Segoe UI',Arial,sans-serif;fill:#78ded1}.card{fill:#112c42;stroke:#36536a;stroke-width:2}.item{fill:#19384d;stroke:#34556a;stroke-width:1.5}.line{stroke:#55c9c6;stroke-width:4;fill:none;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<text x="70" y="82" class="title">Ghost Data Audit</text>
+<text x="70" y="121" class="sub">A fictional case: the account is gone, but the investigation is not over.</text>
+<rect x="65" y="170" width="375" height="480" rx="22" class="card"/>
+<text x="94" y="214" class="label">01 / REQUEST</text>
+<text x="94" y="255" class="head">Delete my data</text>
+<text x="94" y="292" class="body">Workflow reports: COMPLETE</text>
+<rect x="94" y="329" width="316" height="100" rx="12" class="item"/>
+<text x="114" y="363" class="body">Email + request text</text><text x="114" y="397" class="small">Current and historical IDs</text>
+<text x="94" y="485" class="body">A reported status is a claim.</text><text x="94" y="520" class="body">The audit checks evidence</text><text x="94" y="555" class="body">available at the audit time.</text>
+<path class="line" d="M440 410H492"/>
+<rect x="498" y="170" width="520" height="480" rx="22" class="card"/>
+<text x="526" y="214" class="label">02 / EVIDENCE + POLICY</text>
+<text x="526" y="255" class="head">What the audit finds</text>
+<rect x="526" y="282" width="464" height="66" rx="11" class="item"/><text x="546" y="323" class="body">Account profile</text><text x="842" y="323" class="good">ABSENT</text>
+<rect x="526" y="359" width="464" height="66" rx="11" class="item"/><text x="546" y="400" class="body">Search record</text><text x="842" y="400" class="warn">PRESENT</text>
+<rect x="526" y="436" width="464" height="66" rx="11" class="item"/><text x="546" y="477" class="body">Data flow</text><text x="842" y="477" class="warn">ACTIVE</text>
+<rect x="526" y="513" width="464" height="66" rx="11" class="item"/><text x="546" y="554" class="body">Security audit log</text><text x="842" y="554" class="good">RETAIN</text>
+<text x="527" y="620" class="small">Inputs may include SQL, logs, JSON and visual evidence.</text>
+<path class="line" d="M1018 410H1070"/>
+<rect x="1076" y="170" width="459" height="480" rx="22" class="card"/>
+<text x="1105" y="214" class="label">03 / AUDIT OUTPUT</text>
+<text x="1105" y="257" class="head">INCOMPLETE</text>
+<text x="1105" y="307" class="body">1. Report surviving data and flow</text>
+<text x="1105" y="359" class="body">2. Disable the data flow</text>
+<text x="1105" y="411" class="body">3. Delete the search record</text>
+<text x="1105" y="463" class="body">4. Verify the required states</text>
+<text x="1105" y="522" class="small">Includes verification that the required</text><text x="1105" y="551" class="small">security audit log is still present.</text>
+<rect x="65" y="691" width="1470" height="130" rx="18" fill="#0b2233" stroke="#345469" stroke-width="2"/>
+<text x="95" y="737" class="label">AI + DETERMINISTIC CODE</text>
+<text x="95" y="780" class="body">LLM: request intent and visual transcription</text><text x="790" y="780" class="body">Code: identity, state, policy and ordered plan</text>
+<text x="67" y="860" class="small">Illustrative planner example • Proposed actions only; the prototype does not execute deletions.</text>
+</svg>
